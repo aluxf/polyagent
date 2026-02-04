@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Workspace
+/workspace/
+
+# Coverage
+coverage/
+
+# Test mock repos (created during testing)
+test/mock-repos/
+
+# Config files with secrets
+config.yaml
+test/config.github.yaml
+
+# Keep example configs
+!config.example.yaml
+!test/config.mock.yaml
+!test/config.github.example.yaml

@@ -1,0 +1,40 @@
+# Mock configuration for local testing
+# No GitHub integration - tests Claude Code execution only
+
+linear:
+  apiKey: "test-linear-api-key"
+  teamId: "test-team"
+  webhookSecret: "test-webhook-secret"
+
+github:
+  token: "not-needed-for-mock"
+
+claude:
+  provider: bedrock
+  region: us-east-1
+
+repos:
+  - name: mock/backend
+    path: ./mock-repos/backend
+    description: "Mock backend API (Node.js/Express)"
+    defaultBranch: main
+
+  - name: mock/frontend
+    path: ./mock-repos/frontend
+    description: "Mock frontend app (React)"
+    defaultBranch: main
+
+  - name: mock/shared
+    path: ./mock-repos/shared
+    description: "Shared types and utilities"
+    defaultBranch: main
+
+worker:
+  mode: local
+  pollInterval: 2000
+  timeout: 120000
+  workspacePath: ./mock-repos
+
+server:
+  port: 3001
+  host: 127.0.0.1

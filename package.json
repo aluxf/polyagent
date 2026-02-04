@@ -1,0 +1,28 @@
+{
+  "name": "polyagent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Polyrepo AI agent that works across multiple repositories",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest",
+    "clean": "rm -rf packages/*/dist"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.0",
+    "tsup": "^8.0.0"
+  },
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=22"
+  }
+}

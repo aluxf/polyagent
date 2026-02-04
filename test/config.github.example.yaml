@@ -1,0 +1,41 @@
+# GitHub integration test configuration
+# Uses real GitHub repos for PR creation testing
+
+linear:
+  apiKey: "test-linear-api-key"
+  teamId: "test-team"
+  webhookSecret: "test-webhook-secret"
+
+github:
+  token: ${GITHUB_TOKEN}
+
+claude:
+  provider: bedrock
+  region: us-east-1
+
+repos:
+  # Replace YOUR_USERNAME with your GitHub username
+  - name: YOUR_USERNAME/polyagent-test-backend
+    path: ./mock-repos/backend
+    description: "Test backend API (Node.js/Express)"
+    defaultBranch: main
+
+  - name: YOUR_USERNAME/polyagent-test-frontend
+    path: ./mock-repos/frontend
+    description: "Test frontend app (React)"
+    defaultBranch: main
+
+  - name: YOUR_USERNAME/polyagent-test-shared
+    path: ./mock-repos/shared
+    description: "Shared types and utilities"
+    defaultBranch: main
+
+worker:
+  mode: local
+  pollInterval: 2000
+  timeout: 180000  # 3 minutes for GitHub operations
+  workspacePath: ./mock-repos
+
+server:
+  port: 3001
+  host: 127.0.0.1

@@ -1,0 +1,69 @@
+# Polyagent Configuration
+# Copy to config.yaml and fill in your values
+
+linear:
+  apiKey: ${LINEAR_API_KEY}
+  teamId: "YOUR_TEAM_ID"
+  webhookSecret: ${LINEAR_WEBHOOK_SECRET}
+
+github:
+  # Option 1: GitHub App (recommended for production)
+  # appId: 12345
+  # privateKey: ${GITHUB_APP_PRIVATE_KEY}
+  # installationId: 67890
+
+  # Option 2: Personal Access Token (simpler for testing)
+  token: ${GITHUB_TOKEN}
+
+# Claude configuration - choose ONE provider
+claude:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Option 1: Direct Anthropic API (default)
+  # ─────────────────────────────────────────────────────────────────────────────
+  provider: anthropic
+  apiKey: ${ANTHROPIC_API_KEY}
+  model: claude-sonnet-4-20250514  # or claude-opus-4-20250514
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Option 2: AWS Bedrock
+  # Requires: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY in environment
+  # Or IAM role with bedrock:InvokeModel permission
+  # ─────────────────────────────────────────────────────────────────────────────
+  # provider: bedrock
+  # region: us-east-1
+  # model: global.anthropic.claude-sonnet-4-20250514-v1:0
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Option 3: Google Vertex AI
+  # Requires: GOOGLE_APPLICATION_CREDENTIALS pointing to service account JSON
+  # ─────────────────────────────────────────────────────────────────────────────
+  # provider: vertex
+  # projectId: your-gcp-project-id
+  # region: us-east5
+  # model: claude-sonnet-4@20250514
+
+repos:
+  - name: your-org/backend
+    path: /workspace/backend
+    description: "Backend API service"
+    defaultBranch: main
+
+  - name: your-org/frontend
+    path: /workspace/frontend
+    description: "Frontend web application"
+    defaultBranch: main
+
+  - name: your-org/shared
+    path: /workspace/shared
+    description: "Shared libraries and types"
+    defaultBranch: main
+
+worker:
+  mode: local  # local | managed (future)
+  pollInterval: 5000  # ms
+  timeout: 1800000    # 30 minutes in ms
+  workspacePath: /workspace
+
+server:
+  port: 3000
+  host: 0.0.0.0

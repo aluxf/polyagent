@@ -1,0 +1,56 @@
+{
+  "issue_created": {
+    "action": "create",
+    "type": "Issue",
+    "data": {
+      "id": "issue-123",
+      "title": "Test Issue",
+      "description": "Test description",
+      "url": "https://linear.app/test/issue/TEST-123",
+      "state": {
+        "name": "Backlog",
+        "type": "backlog"
+      },
+      "labels": [],
+      "assignee": null
+    }
+  },
+  "issue_labeled_polyagent": {
+    "action": "update",
+    "type": "Issue",
+    "data": {
+      "id": "issue-456",
+      "title": "Add new feature",
+      "description": "Implement something cool",
+      "url": "https://linear.app/test/issue/TEST-456",
+      "state": {
+        "name": "In Progress",
+        "type": "started"
+      },
+      "labels": [
+        { "name": "polyagent" },
+        { "name": "enhancement" }
+      ],
+      "assignee": {
+        "id": "user-789",
+        "name": "Developer"
+      }
+    }
+  },
+  "issue_completed": {
+    "action": "update",
+    "type": "Issue",
+    "data": {
+      "id": "issue-789",
+      "title": "Completed task",
+      "description": "This was done",
+      "url": "https://linear.app/test/issue/TEST-789",
+      "state": {
+        "name": "Done",
+        "type": "completed"
+      },
+      "labels": [],
+      "assignee": null
+    }
+  }
+}

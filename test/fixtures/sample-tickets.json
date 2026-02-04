@@ -1,0 +1,27 @@
+[
+  {
+    "id": "SIMPLE-001",
+    "title": "Add health check endpoint",
+    "description": "Add a /health endpoint to the backend API that returns { status: 'ok', timestamp: Date.now() }. This is a simple single-repo change."
+  },
+  {
+    "id": "CROSS-REPO-001",
+    "title": "Add user email to API response",
+    "description": "Update the user API to include email addresses:\n\n1. **shared**: Add `email` field to User type\n2. **backend**: Include email in /api/users response\n3. **frontend**: Display email in the user list\n\nThis tests cross-repo coordination."
+  },
+  {
+    "id": "FEATURE-001",
+    "title": "Implement user authentication",
+    "description": "Add user authentication across the stack:\n\n## Backend\n- POST /api/auth/register - Create new user\n- POST /api/auth/login - Login and return JWT\n- GET /api/auth/me - Get current user (requires auth)\n\n## Frontend\n- Login form component\n- Registration form component\n- Auth context for managing logged-in state\n\n## Shared\n- Auth types (LoginRequest, RegisterRequest, AuthResponse)\n- Token validation utilities\n\nUse bcrypt for password hashing and JWT for tokens."
+  },
+  {
+    "id": "REFACTOR-001",
+    "title": "Refactor user formatting",
+    "description": "The formatUserName function in shared is used inconsistently. Update all usages:\n\n1. Ensure backend uses formatUserName for all user display names\n2. Ensure frontend uses formatUserName in the user list\n3. Add tests for formatUserName"
+  },
+  {
+    "id": "BUG-001",
+    "title": "Fix email validation regex",
+    "description": "The validateEmail function in shared/src/index.js has a bug - it doesn't properly validate emails with subdomains like user@mail.example.com.\n\nFix the regex and add test cases:\n- Valid: user@example.com, user@mail.example.com, user+tag@example.co.uk\n- Invalid: user@, @example.com, user@.com"
+  }
+]
